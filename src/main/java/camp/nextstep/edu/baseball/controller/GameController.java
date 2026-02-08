@@ -2,7 +2,7 @@ package camp.nextstep.edu.baseball.controller;
 
 import camp.nextstep.edu.baseball.domain.ComputerNumbers;
 import camp.nextstep.edu.baseball.domain.GuessNumbers;
-import camp.nextstep.edu.baseball.domain.InputValidator;
+import camp.nextstep.edu.baseball.domain.RestartValidator;
 import camp.nextstep.edu.baseball.domain.Result;
 import camp.nextstep.edu.baseball.domain.ResultCalculator;
 import camp.nextstep.edu.baseball.util.RandomNumberGenerator;
@@ -12,15 +12,15 @@ import camp.nextstep.edu.baseball.view.OutputView;
 public class GameController {
     private final InputView inputView;
     private final OutputView outputView;
-    private final InputValidator validator;
+    private final RestartValidator restartValidator;
     private final ResultCalculator calculator;
     private final RandomNumberGenerator generator;
 
-    public GameController(InputView inputView, OutputView outputView, InputValidator validator,
+    public GameController(InputView inputView, OutputView outputView, RestartValidator restartValidator,
                           ResultCalculator calculator, RandomNumberGenerator generator) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.validator = validator;
+        this.restartValidator = restartValidator;
         this.calculator = calculator;
         this.generator = generator;
     }
@@ -51,7 +51,6 @@ public class GameController {
             outputView.printGuessPrompt();
             String input = inputView.readLine();
             try {
-                validator.validateGuess(input);
                 return GuessNumbers.from(input);
             } catch (IllegalArgumentException e) {
                 outputView.printError(e.getMessage());
@@ -64,7 +63,7 @@ public class GameController {
             outputView.printRestartPrompt();
             String input = inputView.readLine();
             try {
-                validator.validateRestart(input);
+                restartValidator.validateRestart(input);
                 return "1".equals(input);
             } catch (IllegalArgumentException e) {
                 outputView.printError(e.getMessage());
